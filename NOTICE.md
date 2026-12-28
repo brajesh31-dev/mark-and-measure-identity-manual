@@ -1,0 +1,2 @@
+# Provenance
+Mark & Measure Identity Manual is entirely original fictional source, marks, vector proof illustrations and written design notes. The official public [Unified Framer marketplace listing](https://www.framer.com/marketplace/templates/unified/) informed only the broad concept of navigable digital brand guidelines. No template, art, source, text, layout or purchase was acquired/copied. There is no real brand, client, trademark, title ownership, registration, promise of legal clearance or marketing claim. No license granted in this draft.
