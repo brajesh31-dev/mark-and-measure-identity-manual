@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import {initial,edit,measure,format} from '../src/model.mjs';
+const ratios={wide:[1,3],compact:[3,4],mono:[1,1]};let cases=0;
+for(const [variant,[n,d]] of Object.entries(ratios))for(let width=80;width<=680;width+=20)for(let x=0;x<=800;x+=20)for(let y=0;y<=600;y+=20)for(let clearance=0;clearance<=100;clearance+=5){
+ const m=measure({variant,width,x,y,clearance}),scale=24,hw=width*12,hh=width*n*12/d,edges=[x*scale-hw-40*scale,760*scale-x*scale-hw,y*scale-hh-40*scale,560*scale-y*scale-hh],available=Math.min(...edges);
+ assert.ok(Math.abs(m.available*scale-available)<1e-8);assert.equal(m.pass,available>=clearance*scale);assert.ok(Math.abs(m.h*scale-2*hh)<1e-8);assert.ok(Math.abs(m.w-width)<1e-8);assert.ok(Math.abs(m.envelope.x*scale-(x*scale-hw-clearance*scale))<1e-8);assert.ok(Math.abs(m.envelope.y*scale-(y*scale-hh-clearance*scale))<1e-8);assert.ok(Math.abs(m.envelope.width-(width+clearance*2))<1e-8);cases++}
+let boundaries=0;
+for(const variant of Object.keys(ratios))for(let width=80;width<=680;width+=20)for(let x=0;x<=800;x+=5)for(const y of [0,40,295,300,305,560,600]){const m=measure({variant,width,x,y,clearance:40});const expected=m.left>=80&&m.right<=720&&m.top>=80&&m.bottom<=520;assert.equal(m.pass,expected);boundaries++}
+assert.equal(edit(initial(),'width',999).width,680);assert.equal(edit(initial(),'x',-1).x,0);assert.equal(edit(initial(),'y',999).y,600);assert.equal(edit(initial(),'clearance',NaN).clearance,40);assert.equal(edit(initial(),'variant','bad').variant,'wide');assert.equal(format(225.5),'225.5');assert.equal(format(1/3),'0.33');console.log('PASS '+cases+' independent rational-coordinate grid cases, '+boundaries+' fine X/boundary checks, bounds and normalization.');
