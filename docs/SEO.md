@@ -1,0 +1,2 @@
+# SEO and routes
+Project base drives generated internal links, source asset prefix, unique title/description, canonical, Open Graph and sitemap. Nine canonical routes, custom404 noindex and no canonical; robots points to sitemap. Static mark/system descriptions remain readable without script. No real brand or Organization structured data, client, product, review, trademark, legal status, registration, actual offers or purchase claim. Metadata describes fictional graphic proof.
