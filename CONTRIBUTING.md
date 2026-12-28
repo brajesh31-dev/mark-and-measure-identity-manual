@@ -1,0 +1,2 @@
+# Contributing
+Propose a meaningful original graphical or geometry correction with expected exact behavior. Preserve source provenance, actual mark bbox matching declared ratio, signed clear-space geometry and fictional scope, native accessible controls, unique visible metrics, content-versioned runtime. Regenerate site and run deterministic static/model/actual app synthetic/HTTP and existing Chrome tests. No copied marks, real trademark claims, external services or misleading verification.
